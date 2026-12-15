@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jayantjoshi-04.github.io/DoTicket/sitemap.xml
