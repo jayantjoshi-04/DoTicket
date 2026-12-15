@@ -1,6 +1,6 @@
 # Two Tickets: Jayant Joshi's portfolio
 
-**Live at https://doticket.netlify.app** (Netlify, deploying from the `main` branch of this repository). Any change pushed to `main` goes live within a minute or two.
+**Live at https://jayantjoshi-04.github.io/DoTicket/** (GitHub Pages, from the `main` branch of this repository). Any change pushed to `main` goes live within a minute or two.
 
 A plain static website: HTML, images, videos and fonts. There's no build step and nothing to install, and it runs on any static host.
 
@@ -15,7 +15,6 @@ A plain static website: HTML, images, videos and fonts. There's no build step an
 | `og.jpg` | The 1200×630 preview image for WhatsApp, LinkedIn, Instagram DMs and so on |
 | `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png`, `icon-512.png` | Browser and phone icons |
 | `robots.txt`, `sitemap.xml` | For Google |
-| `netlify.toml`, `vercel.json` | Caching and security headers for those hosts (the other host ignores its file) |
 
 ## Step 1: put it online (pick one)
 
