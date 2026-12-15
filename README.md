@@ -1,6 +1,6 @@
 # Two Tickets: Jayant Joshi's portfolio
 
-**Live at https://jayantjoshi-04.github.io/DoTicket/** (GitHub Pages, from the `main` branch of this repository). Any change pushed to `main` goes live within a minute or two.
+**Live at https://doticket.netlify.app** (Netlify, deploying from the `main` branch of this repository). Any change pushed to `main` goes live within a minute or two.
 
 A plain static website: HTML, images, videos and fonts. There's no build step and nothing to install, and it runs on any static host.
 

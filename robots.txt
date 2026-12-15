@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jayantjoshi-04.github.io/DoTicket/sitemap.xml
+Sitemap: https://doticket.netlify.app/sitemap.xml
