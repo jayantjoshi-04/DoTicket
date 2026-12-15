@@ -59,7 +59,7 @@ a{color:inherit}img,video{max-width:100%;display:block}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></symbol></svg>
 
 <style>
-nav{position:fixed;top:0;left:0;right:0;z-index:30;padding:14px max(5vw,16px);transition:background .3s}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:14px max(5vw,16px);transition:background .3s}
 nav.on{background:rgba(8,9,8,.9);backdrop-filter:blur(8px)}
 nav .wrap{max-width:none;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
 nav .logo{font-size:26px;text-decoration:none;margin-right:auto}
@@ -67,7 +67,17 @@ nav ul{display:flex;gap:2px 26px;list-style:none;margin:0;padding:0;flex-wrap:wr
 nav ul a{text-decoration:none;font:500 13px "Work",sans-serif;text-transform:uppercase;letter-spacing:.06em;color:var(--ink);opacity:.8;padding:10px 0;display:inline-block}
 nav ul a:hover{opacity:1;color:var(--y)}
 nav .circ{width:44px;height:44px;text-decoration:none}
-@media(max-width:700px){nav ul{display:none}}
+nav .mb{display:none}
+@media(max-width:700px){nav ul{display:none}nav .mb{display:inline-grid}nav>.wrap>.btn{display:none}}
+nav .logo{padding:7px 0}
+#mm{position:fixed;inset:0;z-index:40;background:rgba(8,9,8,.97);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:80px max(8vw,24px) 40px;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+#mm.open{opacity:1;visibility:visible}
+#mm a{font:400 clamp(40px,12vw,64px)/1.1 var(--bold);text-transform:uppercase;text-decoration:none;color:var(--ink);padding:4px 0}
+#mm a:active,#mm a:hover{color:var(--y)}
+#mm .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+#mm .row a{font:500 15px "Work",sans-serif;text-transform:none;padding:0 20px;min-height:48px}
+#mm .row .btn.fill{color:#14110a}
+body.lock{overflow:hidden}
 </style>
 <nav id="nav" aria-label="Main">
   <div class="wrap">
@@ -75,11 +85,16 @@ nav .circ{width:44px;height:44px;text-decoration:none}
     <ul><li><a href="#about">About</a></li><li><a href="#films">Films</a></li><li><a href="#journey">Journey</a></li><li><a href="#services">Services</a></li></ul>
     <a class="circ" href="https://www.instagram.com/the_pixelcrew/" aria-label="Instagram @the_pixelcrew"><svg class="ig"><use href="#ig"/></svg></a>
     <a class="btn" href="#enquire">Book a shoot</a>
+    <button class="circ mb" id="mbtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mm"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
 </nav>
+<div id="mm" aria-hidden="true">
+  <a href="#about">About</a><a href="#films">Films</a><a href="#journey">Journey</a><a href="#services">Services</a>
+  <div class="row"><a class="btn fill" href="#enquire">Book a shoot</a><a class="btn" href="https://www.instagram.com/the_pixelcrew/"><svg class="ig"><use href="#ig"/></svg>@the_pixelcrew</a></div>
+</div>
 
 <style>
-.hero{position:relative;min-height:min(100vh,900px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:92px max(5vw,16px) clamp(36px,5vw,64px)}
+.hero{position:relative;min-height:min(100vh,900px);min-height:min(100svh,900px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;padding:92px max(5vw,16px) clamp(36px,5vw,64px)}
 .hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}
 .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,9,8,.55),rgba(8,9,8,.05) 40%,rgba(8,9,8,.2) 65%,var(--bg))}
 .hero>*:not(video){position:relative;z-index:2}
@@ -88,7 +103,7 @@ nav .circ{width:44px;height:44px;text-decoration:none}
 .hero h1{margin:0;text-align:center;font-size:clamp(88px,19vw,290px);display:flex;justify-content:center}
 .hero h1 .logo{gap:.04em}
 .hfoot{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
-.hfoot .handle{display:inline-flex;align-items:center;gap:10px;font:500 15px "Work",sans-serif;text-decoration:none;padding:10px 0}
+.hfoot .handle{display:inline-flex;align-items:center;gap:10px;font:500 15px "Work",sans-serif;text-decoration:none;padding:12px 0}
 .hfoot .handle:hover{color:var(--y)}
 .quote{max-width:24em;margin:0;color:var(--y);font:500 clamp(18px,2vw,22px)/1.3 "Work",sans-serif;text-transform:uppercase}
 .quote small{display:block;margin-top:10px;color:var(--ink);font-size:14px;text-transform:none}
@@ -147,7 +162,7 @@ nav .circ{width:44px;height:44px;text-decoration:none}
 </style>
 <section class="band" id="films" aria-label="Films">
   <div class="wrap">
-    <div class="head"><div><span class="lab">Films</span><h2>Now showing</h2></div><p class="hint">Hover to preview. Press play for the full screen.</p></div>
+    <div class="head"><div><span class="lab">Films</span><h2>Now showing</h2></div><p class="hint" id="fhint">Hover to preview. Press play for the full screen.</p></div>
     <div class="rb" id="rb"></div>
   </div>
 </section>
@@ -166,10 +181,16 @@ nav .circ{width:44px;height:44px;text-decoration:none}
 .ctl input[type=range]{width:100%;accent-color:var(--y);height:28px;cursor:pointer}
 .ctl .circ svg{width:18px;height:18px}
 @media(max-width:600px){.ctl{grid-template-columns:auto auto minmax(0,1fr) auto}.ctl .t{grid-column:1/-1;grid-row:2}.ctl .pv,.ctl .nx{display:none}}
+.turn{display:none;align-items:center;justify-content:center;gap:10px;padding:0 16px 8px;color:var(--soft);font:500 13px "Work",sans-serif}
+.turn svg{width:22px;height:22px;color:var(--y);animation:tilt 2.4s ease-in-out infinite}
+@keyframes tilt{0%,40%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
+@media(hover:none) and (orientation:portrait){.turn{display:flex}}
+@media(orientation:landscape) and (max-height:500px){.thtop{position:absolute;top:0;left:0;right:0;z-index:2;padding:8px 12px}.thtop .cnt{font-size:22px}.screen{padding:0}.screen video{height:100%;width:auto;max-height:calc(100vh - 64px)}.ctl{padding:6px 12px 10px;grid-template-columns:auto auto minmax(0,1fr) auto auto auto}.ctl .t{grid-column:auto;grid-row:auto}.ctl .pv,.ctl .nx{display:inline-grid}.ctl .circ{width:40px;height:40px}}
 </style>
 <dialog id="th" aria-label="Film player">
   <div class="thtop"><span class="cnt" id="thc">01 <small>/ 03</small></span><button class="circ" id="thx" type="button" aria-label="Close player">×</button></div>
   <div class="screen"><video id="tv" playsinline></video></div>
+  <p class="turn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Turn your phone sideways for the full picture</p>
   <div class="ctl">
     <button class="circ" id="tpp" type="button" aria-label="Play or pause"></button>
     <button class="circ" id="tmu" type="button" aria-label="Mute or unmute"></button>
@@ -199,9 +220,12 @@ nav .circ{width:44px;height:44px;text-decoration:none}
 .stack .pic:nth-child(1){z-index:3}
 .stack .pic:nth-child(2){z-index:2;--r:5deg;--x:14px;--y:6px}
 .stack .pic:nth-child(3){z-index:1;--r:-9deg;--x:-16px;--y:12px}
-.stack:hover .pic:nth-child(1),.stack:focus-visible .pic:nth-child(1){--r:0deg}
-.stack:hover .pic:nth-child(2),.stack:focus-visible .pic:nth-child(2){--r:8deg;--x:38px;--y:-8px}
-.stack:hover .pic:nth-child(3),.stack:focus-visible .pic:nth-child(3){--r:-12deg;--x:-46px;--y:10px}
+@media(hover:hover){.stack:hover .pic:nth-child(1){--r:0deg}}
+.stack:focus-visible .pic:nth-child(1){--r:0deg}
+@media(hover:hover){.stack:hover .pic:nth-child(2){--r:8deg;--x:38px;--y:-8px}}
+.stack:focus-visible .pic:nth-child(2){--r:8deg;--x:38px;--y:-8px}
+@media(hover:hover){.stack:hover .pic:nth-child(3){--r:-12deg;--x:-46px;--y:10px}}
+.stack:focus-visible .pic:nth-child(3){--r:-12deg;--x:-46px;--y:10px}
 .stack .more{position:absolute;z-index:4;right:-12px;top:-12px;min-width:46px;height:46px;padding:0 8px;border-radius:23px;background:var(--y);color:#14110a;font:400 18px/46px var(--bold);text-align:center}
 .stop:nth-child(odd) .txt{grid-column:1;justify-self:end;text-align:right}
 .stop:nth-child(odd) .stack{grid-column:3;justify-self:start}
@@ -217,7 +241,7 @@ nav .circ{width:44px;height:44px;text-decoration:none}
  .stop .dot{grid-column:1;grid-row:1;margin-top:14px}
  .stop .txt,.stop:nth-child(odd) .txt,.stop:nth-child(even) .txt{grid-column:2;grid-row:1;justify-self:start;text-align:left}
  .stop .stack,.stop:nth-child(odd) .stack,.stop:nth-child(even) .stack{grid-column:2;grid-row:2;justify-self:start;margin:22px 0 0 18px;width:min(78%,270px)}
- .stack:hover .pic:nth-child(2){--x:34px}.stack:hover .pic:nth-child(3){--x:-30px}
+
 }
 </style>
 <style>
@@ -227,6 +251,7 @@ nav .circ{width:44px;height:44px;text-decoration:none}
 .still .sub{position:absolute;z-index:2;left:0;right:0;bottom:22%;margin:0;text-align:center;color:rgba(241,236,226,.88);font:500 clamp(11px,1.1vw,13px)/1.4 "Work",sans-serif;text-transform:uppercase;letter-spacing:.32em;text-shadow:0 1px 10px rgba(0,0,0,.6);opacity:0;transform:translateY(8px);transition:opacity 1.6s ease .3s,transform 1.6s ease .3s}
 .still .sub::before{content:"";display:block;width:28px;height:1px;background:var(--y);margin:0 auto 14px}
 .still.in .sub{opacity:1;transform:none}
+@media(max-width:600px){.still .sub{font-size:13px;letter-spacing:.2em;bottom:16%}}
 </style>
 <figure class="still" id="still"><img src="media/lake.webp" alt="Two people in a round coracle on a still lake, the sun low on the horizon" loading="lazy"><figcaption class="sub">Two seats. One sunrise.</figcaption></figure>
 
@@ -263,7 +288,7 @@ dialog#lb{width:auto;max-width:calc(100% - 20px);max-height:calc(100% - 20px);pa
 <style>
 .igband{display:block;text-decoration:none;border-block:1px solid var(--line);overflow:hidden;padding-block:clamp(40px,6vw,80px)}
 .igband .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
-.igband .big{font:400 clamp(44px,9vw,132px)/.95 var(--bold);text-transform:uppercase;display:flex;align-items:center;gap:.18em;transition:color .3s;overflow-wrap:anywhere}
+.igband .big{font:400 clamp(34px,9vw,132px)/.95 var(--bold);text-transform:uppercase;display:flex;align-items:center;gap:.18em;transition:color .3s;overflow-wrap:anywhere}
 .igband .big svg{width:.7em;height:.7em;flex:none}
 .igband:hover .big{color:var(--y)}
 .igband .side{max-width:20em;color:var(--soft)}
@@ -281,7 +306,7 @@ dialog#lb{width:auto;max-width:calc(100% - 20px);max-height:calc(100% - 20px);pa
 #enquire h2{font-size:clamp(44px,6.4vw,80px)}
 #enquire .side p{color:var(--soft);font-size:17px}
 .mail{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:20px 0 10px}
-.mail a{font-size:clamp(17px,2vw,20px);color:var(--y);overflow-wrap:anywhere}
+.mail a{font-size:clamp(17px,2vw,20px);color:var(--y);overflow-wrap:anywhere;padding:9px 0}
 .mini{min-height:40px;padding:0 14px;border:1px solid var(--line);background:none;color:var(--ink);font:14px "Work",sans-serif;cursor:pointer}
 #enquire .igl{display:inline-flex;align-items:center;gap:8px;text-decoration:none;padding:8px 0}
 #enquire .igl:hover{color:var(--y)}
@@ -336,7 +361,7 @@ footer .with{font:500 13px "Work",sans-serif;text-transform:uppercase;letter-spa
 footer .logo{font-size:clamp(40px,6vw,72px);margin-bottom:16px}
 footer p{margin:6px 0}
 footer .links{display:flex;justify-content:center;gap:10px 22px;flex-wrap:wrap;margin-top:10px}
-footer .links a{display:inline-flex;align-items:center;gap:8px;padding:8px 0}
+footer .links a{display:inline-flex;align-items:center;gap:8px;padding:11px 0}
 </style>
 <footer class="band">
   <div class="sig" id="sig"><img src="media/signature.png" alt="Jayant Joshi's signature"></div>
@@ -359,6 +384,13 @@ const mute='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 /* nav */
 const nav=$('#nav');const onS=()=>nav.classList.toggle('on',scrollY>60);addEventListener('scroll',onS,{passive:true});onS();
 
+/* phone menu */
+const mm=$('#mm'),mbtn=$('#mbtn');
+const setM=o=>{mm.classList.toggle('open',o);mm.setAttribute('aria-hidden',!o);mbtn.setAttribute('aria-expanded',o);mbtn.setAttribute('aria-label',o?'Close menu':'Open menu');document.body.classList.toggle('lock',o);mbtn.innerHTML=o?'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>':'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>'};
+mbtn.addEventListener('click',()=>setM(!mm.classList.contains('open')));
+mm.addEventListener('click',e=>{if(e.target.closest('a'))setM(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&mm.classList.contains('open'))setM(false)});
+
 /* hero loops */
 const hv=$('#hv');let hc=0;
 hv.addEventListener('ended',()=>{hc=(hc+1)%R.length;hv.src=`media/loop-${R[hc].f}.mp4`;hv.poster=`media/${R[hc].f}.jpg`;hv.play().catch(()=>{})});
@@ -368,6 +400,8 @@ if(calm){hv.removeAttribute('autoplay');hv.pause()}
 const rb=$('#rb');
 rb.innerHTML=R.map((r,i)=>`<div class="pn${i===0?' on':''}" data-i="${i}" tabindex="0" role="button" aria-label="Preview film ${i+1}"><video src="media/loop-${r.f}.mp4" poster="media/${r.f}.jpg" muted loop playsinline preload="metadata"></video><span class="num worn">0${i+1}</span><span class="dur">${r.d}</span><button class="go" type="button" aria-label="Watch film ${i+1} full screen"><span class="ring"></span>${play}</button></div>`).join('');
 const pns=[...rb.children];let act=0;
+const touch=matchMedia('(hover:none)').matches;
+if(touch)$('#fhint').textContent='Tap a film to preview it. Tap play to watch full screen.';
 function focusPn(i){
   act=i;pns.forEach((p,j)=>{p.classList.toggle('on',j===i);const v=p.querySelector('video');if(j===i&&!calm&&inView){v.play().catch(()=>{})}else v.pause()});
 }
@@ -376,7 +410,8 @@ new IntersectionObserver(es=>{inView=es[0].isIntersecting;focusPn(act)},{thresho
 pns.forEach((p,i)=>{
   p.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)focusPn(i)});
   p.addEventListener('focus',()=>focusPn(i));
-  p.addEventListener('click',e=>{if(e.target.closest('.go')){openTh(i);return}focusPn(i)});
+  p.addEventListener('pointerdown',()=>{p.dataset.was=p.classList.contains('on')?'1':''});
+  p.addEventListener('click',e=>{if(e.target.closest('.go')||(touch&&p.dataset.was==='1')){openTh(i);return}focusPn(i)});
   p.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();p.classList.contains('on')?openTh(i):focusPn(i)}});
 });
 
@@ -385,8 +420,9 @@ const th=$('#th'),tv=$('#tv'),tpp=$('#tpp'),tmu=$('#tmu'),tsk=$('#tsk');let ti=0
 const fmt=s=>{s=Math.floor(s||0);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const ui=()=>{tpp.innerHTML=tv.paused?play:pause;tmu.innerHTML=tv.muted?mute:snd;$('#tt').textContent=fmt(tv.currentTime)+' / '+fmt(tv.duration);if(tv.duration)tsk.value=Math.round(tv.currentTime/tv.duration*1000)};
 function load(i){ti=(i+R.length)%R.length;tv.src=`media/${R[ti].f}.mp4`;tv.poster=`media/${R[ti].f}.jpg`;$('#thc').innerHTML=`0${ti+1} <small>/ 03</small>`;tv.play().catch(()=>{});ui()}
-function openTh(i){pns.forEach(p=>p.querySelector('video').pause());hv.pause();try{th.showModal()}catch(e){th.setAttribute('open','')}load(i)}
-th.addEventListener('close',()=>{tv.pause();if(!calm)hv.play().catch(()=>{});focusPn(act)});
+function openTh(i){pns.forEach(p=>p.querySelector('video').pause());hv.pause();try{th.showModal()}catch(e){th.setAttribute('open','')}load(i);
+  if(touch&&th.requestFullscreen){th.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})).catch(()=>{})}}
+th.addEventListener('close',()=>{tv.pause();if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});if(!calm)hv.play().catch(()=>{});focusPn(act)});
 $('#thx').addEventListener('click',()=>th.close());
 tpp.addEventListener('click',()=>tv.paused?tv.play():tv.pause());
 tv.addEventListener('click',()=>tv.paused?tv.play():tv.pause());
@@ -432,6 +468,9 @@ $('#lbx').addEventListener('click',()=>lb.close());
 $('#lbp').addEventListener('click',()=>show(at-1));$('#lbn').addEventListener('click',()=>show(at+1));
 lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
 lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
+let sx=null,sy=0;
+lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+lb.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy))show(at+(dx<0?1:-1));else if(dy>90&&Math.abs(dy)>Math.abs(dx))lb.close()},{passive:true});
 
 /* services */
 const S=[
